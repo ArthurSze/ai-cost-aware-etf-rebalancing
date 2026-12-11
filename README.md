@@ -339,6 +339,5 @@ The reusable Skill in this repository was authored to be loaded and executed
 through the WorkSwarm Skills interface of that platform (verified during
 Stage C4).
 
-=======
 # ai-cost-aware-etf-rebalancing
->>>>>>> 071e064adadc8c71c44bbf1915dd46bd603855dd
+
