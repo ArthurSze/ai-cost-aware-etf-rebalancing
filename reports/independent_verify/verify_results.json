@@ -1,0 +1,1196 @@
+{
+  "generated_utc": "2026-12-11T09:01:40.765803+00:00",
+  "scope": [
+    "baseline C2 (reports/backtest_c2)",
+    "fresh case (reports/fresh_case_skill_run)"
+  ],
+  "checks": [
+    {
+      "case": "baseline - run_meta tickers match period_results weight columns",
+      "reference": "tickers == ['SPY', 'QQQ', 'IWM', 'EFA', 'GLD', 'AGG']",
+      "actual": [
+        "AGG",
+        "EFA",
+        "GLD",
+        "IWM",
+        "QQQ",
+        "SPY"
+      ],
+      "pass": true,
+      "notes": "from run_meta.json inputs and w_post_* column names"
+    },
+    {
+      "case": "baseline - initial capital matches first period value_pre",
+      "reference": "value_pre[period 0] == 1000000.0",
+      "actual": 1000000.0,
+      "pass": true,
+      "notes": "period_results.csv row 0"
+    },
+    {
+      "case": "baseline - strategy sets consistent across artifacts",
+      "reference": "summary == period_results == daily_values strategy sets",
+      "actual": {
+        "summary": [
+          "buy_hold",
+          "cost_aware",
+          "cost_free",
+          "equal_weight"
+        ],
+        "periods": [
+          "buy_hold",
+          "cost_aware",
+          "cost_free",
+          "equal_weight"
+        ],
+        "daily": [
+          "buy_hold",
+          "cost_aware",
+          "cost_free",
+          "equal_weight"
+        ]
+      },
+      "pass": true,
+      "notes": "summary.csv / period_results.csv / daily_values.csv"
+    },
+    {
+      "case": "baseline - weights sum to one (w_post) - buy_hold",
+      "reference": "sum_j w_post_j == 1 for every period (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "max |sum(w_post)-1| over 31 periods from period_results.csv"
+    },
+    {
+      "case": "baseline - weights sum to one (w_pre, after establishment) - buy_hold",
+      "reference": "sum_j w_pre_j == 1 for period_index > 0 (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "establishment period (idx 0) starts from cash (w_pre = 0)"
+    },
+    {
+      "case": "baseline - one-way turnover recomputed - buy_hold",
+      "reference": "turnover_i == 0.5 * sum_j |w_post - w_pre| (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "baseline - transaction costs recomputed - buy_hold",
+      "reference": "cost_i == V_pre_i * sum_j c_j |w_post - w_pre| (tol 0.01)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "uniform rate derived from establishment row; max |computed - reported| over 31 periods"
+    },
+    {
+      "case": "baseline - value_post == value_pre - cost - buy_hold",
+      "reference": "value_post_i == value_pre_i - cost_i (tol 0.02)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "baseline - holding-period net return chain - buy_hold",
+      "reference": "value_pre_{i+1}/value_post_i - 1 == period_net_return_i (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "checked 30 transitions (last period has no successor)"
+    },
+    {
+      "case": "baseline - net metrics recomputed from daily_values - buy_hold",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0013
+      },
+      "pass": true,
+      "notes": "recomputed from 1950 daily rows (full precision)"
+    },
+    {
+      "case": "baseline - gross metrics recomputed from daily_values - buy_hold",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0008
+      },
+      "pass": true,
+      "notes": "recomputed from 1950 daily rows (full precision)"
+    },
+    {
+      "case": "baseline - cumulative costs == sum of period costs - buy_hold",
+      "reference": "sum(cost_i) == cumulative_costs (tol 0.02)",
+      "actual": 1000.0,
+      "pass": true,
+      "notes": "period_results.csv costs summed"
+    },
+    {
+      "case": "baseline - total turnover == sum of period turnover - buy_hold",
+      "reference": "sum(turnover_i) == total_turnover (tol 1e-4)",
+      "actual": 0.5,
+      "pass": true,
+      "notes": "period_results.csv turnovers summed"
+    },
+    {
+      "case": "baseline - cumulative costs pct of initial capital - buy_hold",
+      "reference": "sum(cost_i)/V0 == cumulative_costs_pct (tol 1e-5)",
+      "actual": 0.001,
+      "pass": true,
+      "notes": "initial capital 1,000,000"
+    },
+    {
+      "case": "baseline - n_periods consistent - buy_hold",
+      "reference": "count(period rows) == n_periods",
+      "actual": 31,
+      "pass": true,
+      "notes": "period_results.csv row count vs summary.csv n_periods"
+    },
+    {
+      "case": "baseline - weights sum to one (w_post) - cost_aware",
+      "reference": "sum_j w_post_j == 1 for every period (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "max |sum(w_post)-1| over 31 periods from period_results.csv"
+    },
+    {
+      "case": "baseline - weights sum to one (w_pre, after establishment) - cost_aware",
+      "reference": "sum_j w_pre_j == 1 for period_index > 0 (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "establishment period (idx 0) starts from cash (w_pre = 0)"
+    },
+    {
+      "case": "baseline - one-way turnover recomputed - cost_aware",
+      "reference": "turnover_i == 0.5 * sum_j |w_post - w_pre| (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "baseline - transaction costs recomputed - cost_aware",
+      "reference": "cost_i == V_pre_i * sum_j c_j |w_post - w_pre| (tol 0.01)",
+      "actual": 4.5e-05,
+      "pass": true,
+      "notes": "uniform rate derived from establishment row; max |computed - reported| over 31 periods"
+    },
+    {
+      "case": "baseline - value_post == value_pre - cost - cost_aware",
+      "reference": "value_post_i == value_pre_i - cost_i (tol 0.02)",
+      "actual": 0.0001,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "baseline - holding-period net return chain - cost_aware",
+      "reference": "value_pre_{i+1}/value_post_i - 1 == period_net_return_i (tol 1e-4)",
+      "actual": 1e-08,
+      "pass": true,
+      "notes": "checked 30 transitions (last period has no successor)"
+    },
+    {
+      "case": "baseline - net metrics recomputed from daily_values - cost_aware",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0003
+      },
+      "pass": true,
+      "notes": "recomputed from 1950 daily rows (full precision)"
+    },
+    {
+      "case": "baseline - gross metrics recomputed from daily_values - cost_aware",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0049
+      },
+      "pass": true,
+      "notes": "recomputed from 1950 daily rows (full precision)"
+    },
+    {
+      "case": "baseline - cumulative costs == sum of period costs - cost_aware",
+      "reference": "sum(cost_i) == cumulative_costs (tol 0.02)",
+      "actual": 24420.03,
+      "pass": true,
+      "notes": "period_results.csv costs summed"
+    },
+    {
+      "case": "baseline - total turnover == sum of period turnover - cost_aware",
+      "reference": "sum(turnover_i) == total_turnover (tol 1e-4)",
+      "actual": 5.448711,
+      "pass": true,
+      "notes": "period_results.csv turnovers summed"
+    },
+    {
+      "case": "baseline - cumulative costs pct of initial capital - cost_aware",
+      "reference": "sum(cost_i)/V0 == cumulative_costs_pct (tol 1e-5)",
+      "actual": 0.02442,
+      "pass": true,
+      "notes": "initial capital 1,000,000"
+    },
+    {
+      "case": "baseline - n_periods consistent - cost_aware",
+      "reference": "count(period rows) == n_periods",
+      "actual": 31,
+      "pass": true,
+      "notes": "period_results.csv row count vs summary.csv n_periods"
+    },
+    {
+      "case": "baseline - weights sum to one (w_post) - cost_free",
+      "reference": "sum_j w_post_j == 1 for every period (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "max |sum(w_post)-1| over 31 periods from period_results.csv"
+    },
+    {
+      "case": "baseline - weights sum to one (w_pre, after establishment) - cost_free",
+      "reference": "sum_j w_pre_j == 1 for period_index > 0 (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "establishment period (idx 0) starts from cash (w_pre = 0)"
+    },
+    {
+      "case": "baseline - one-way turnover recomputed - cost_free",
+      "reference": "turnover_i == 0.5 * sum_j |w_post - w_pre| (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "baseline - transaction costs recomputed - cost_free",
+      "reference": "cost_i == V_pre_i * sum_j c_j |w_post - w_pre| (tol 0.01)",
+      "actual": 4.9e-05,
+      "pass": true,
+      "notes": "uniform rate derived from establishment row; max |computed - reported| over 31 periods"
+    },
+    {
+      "case": "baseline - value_post == value_pre - cost - cost_free",
+      "reference": "value_post_i == value_pre_i - cost_i (tol 0.02)",
+      "actual": 0.0001,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "baseline - holding-period net return chain - cost_free",
+      "reference": "value_pre_{i+1}/value_post_i - 1 == period_net_return_i (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "checked 30 transitions (last period has no successor)"
+    },
+    {
+      "case": "baseline - net metrics recomputed from daily_values - cost_free",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0034
+      },
+      "pass": true,
+      "notes": "recomputed from 1950 daily rows (full precision)"
+    },
+    {
+      "case": "baseline - gross metrics recomputed from daily_values - cost_free",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0035
+      },
+      "pass": true,
+      "notes": "recomputed from 1950 daily rows (full precision)"
+    },
+    {
+      "case": "baseline - cumulative costs == sum of period costs - cost_free",
+      "reference": "sum(cost_i) == cumulative_costs (tol 0.02)",
+      "actual": 24747.47,
+      "pass": true,
+      "notes": "period_results.csv costs summed"
+    },
+    {
+      "case": "baseline - total turnover == sum of period turnover - cost_free",
+      "reference": "sum(turnover_i) == total_turnover (tol 1e-4)",
+      "actual": 5.615277,
+      "pass": true,
+      "notes": "period_results.csv turnovers summed"
+    },
+    {
+      "case": "baseline - cumulative costs pct of initial capital - cost_free",
+      "reference": "sum(cost_i)/V0 == cumulative_costs_pct (tol 1e-5)",
+      "actual": 0.024747,
+      "pass": true,
+      "notes": "initial capital 1,000,000"
+    },
+    {
+      "case": "baseline - n_periods consistent - cost_free",
+      "reference": "count(period rows) == n_periods",
+      "actual": 31,
+      "pass": true,
+      "notes": "period_results.csv row count vs summary.csv n_periods"
+    },
+    {
+      "case": "baseline - weights sum to one (w_post) - equal_weight",
+      "reference": "sum_j w_post_j == 1 for every period (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "max |sum(w_post)-1| over 31 periods from period_results.csv"
+    },
+    {
+      "case": "baseline - weights sum to one (w_pre, after establishment) - equal_weight",
+      "reference": "sum_j w_pre_j == 1 for period_index > 0 (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "establishment period (idx 0) starts from cash (w_pre = 0)"
+    },
+    {
+      "case": "baseline - one-way turnover recomputed - equal_weight",
+      "reference": "turnover_i == 0.5 * sum_j |w_post - w_pre| (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "baseline - transaction costs recomputed - equal_weight",
+      "reference": "cost_i == V_pre_i * sum_j c_j |w_post - w_pre| (tol 0.01)",
+      "actual": 5e-05,
+      "pass": true,
+      "notes": "uniform rate derived from establishment row; max |computed - reported| over 31 periods"
+    },
+    {
+      "case": "baseline - value_post == value_pre - cost - equal_weight",
+      "reference": "value_post_i == value_pre_i - cost_i (tol 0.02)",
+      "actual": 0.0001,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "baseline - holding-period net return chain - equal_weight",
+      "reference": "value_pre_{i+1}/value_post_i - 1 == period_net_return_i (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "checked 30 transitions (last period has no successor)"
+    },
+    {
+      "case": "baseline - net metrics recomputed from daily_values - equal_weight",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0018
+      },
+      "pass": true,
+      "notes": "recomputed from 1950 daily rows (full precision)"
+    },
+    {
+      "case": "baseline - gross metrics recomputed from daily_values - equal_weight",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0044
+      },
+      "pass": true,
+      "notes": "recomputed from 1950 daily rows (full precision)"
+    },
+    {
+      "case": "baseline - cumulative costs == sum of period costs - equal_weight",
+      "reference": "sum(cost_i) == cumulative_costs (tol 0.02)",
+      "actual": 2953.48,
+      "pass": true,
+      "notes": "period_results.csv costs summed"
+    },
+    {
+      "case": "baseline - total turnover == sum of period turnover - equal_weight",
+      "reference": "sum(turnover_i) == total_turnover (tol 1e-4)",
+      "actual": 1.188027,
+      "pass": true,
+      "notes": "period_results.csv turnovers summed"
+    },
+    {
+      "case": "baseline - cumulative costs pct of initial capital - equal_weight",
+      "reference": "sum(cost_i)/V0 == cumulative_costs_pct (tol 1e-5)",
+      "actual": 0.002953,
+      "pass": true,
+      "notes": "initial capital 1,000,000"
+    },
+    {
+      "case": "baseline - n_periods consistent - equal_weight",
+      "reference": "count(period rows) == n_periods",
+      "actual": 31,
+      "pass": true,
+      "notes": "period_results.csv row count vs summary.csv n_periods"
+    },
+    {
+      "case": "baseline - period_results has expected columns",
+      "reference": "required columns present: strategy, period_index, rebalance_date, execution_date, value_pre, value_post, cost, turnover, period_net_return, period_gross_return, solver",
+      "actual": {
+        "missing": []
+      },
+      "pass": true,
+      "notes": "period_results.csv schema"
+    },
+    {
+      "case": "baseline - daily_values sane (dates span, positive values)",
+      "reference": "net/gross > 0 for every row; date span reported",
+      "actual": {
+        "first": "2018-03-29",
+        "last": "2025-12-30",
+        "all_positive": true
+      },
+      "pass": true,
+      "notes": "daily_values.csv net/gross columns strictly positive"
+    },
+    {
+      "case": "baseline - sensitivity_cost.csv @ 10 bps matches baseline run",
+      "reference": "cost_bps=10 row == summary.csv cost_aware/cost_free net metrics",
+      "actual": {
+        "cost_bps_present": true,
+        "match": true
+      },
+      "pass": true,
+      "notes": "the C2 baseline was run at 10 bps uniform cost (gamma sweep @ 2)"
+    },
+    {
+      "case": "baseline - sensitivity_gamma.csv @ gamma 2 matches baseline run",
+      "reference": "gamma=2 row == summary.csv cost_aware net metrics",
+      "actual": {
+        "gamma_present": true,
+        "match": true
+      },
+      "pass": true,
+      "notes": "the C2 baseline used gamma=2"
+    },
+    {
+      "case": "baseline - long-only weights (w >= 0)",
+      "reference": "all w_pre / w_post >= -1e-8 (no short positions)",
+      "actual": {
+        "min_w_pre": 0.0,
+        "min_w_post": 0.0
+      },
+      "pass": true,
+      "notes": "period_results.csv weight columns; tolerance absorbs solver 1e-9 noise"
+    },
+    {
+      "case": "baseline - signal dates strictly precede execution dates",
+      "reference": "execution_date > rebalance_date for every row",
+      "actual": {
+        "n_rows": 124,
+        "min_gap_days": 1
+      },
+      "pass": true,
+      "notes": "trades happen on the next trading day after the quarter-end signal (no same-day execution)"
+    },
+    {
+      "case": "baseline - execution is the next available trading day after signal",
+      "reference": "execution_date in common calendar; no common trading date strictly between signal and execution",
+      "actual": {
+        "exec_in_calendar": 124,
+        "rows_with_intervening_date": 0
+      },
+      "pass": true,
+      "notes": "verified against data/market common trading calendar"
+    },
+    {
+      "case": "baseline - design window uses only data before the signal (no look-ahead)",
+      "reference": "design_n_obs constant, <= count(common dates < signal), within [design_window_days-2, design_window_days]",
+      "actual": {
+        "design_window_days": 756,
+        "design_n_obs_min": 755,
+        "design_n_obs_max": 755,
+        "n_rows_with_obs": 62,
+        "min_avail_before_signal": 815
+      },
+      "pass": true,
+      "notes": "design_n_obs defined on 62 rows (optimizer strategies); estimates at signal t use prices <= t only"
+    },
+    {
+      "case": "baseline - net <= gross within each strategy",
+      "reference": "net(t) <= gross(t) for every row of every strategy (tol 1e-6)",
+      "actual": {
+        "net_le_gross": true
+      },
+      "pass": true,
+      "notes": "transaction costs only ever reduce net value vs the gross curve"
+    },
+    {
+      "case": "baseline - benchmark dates aligned across strategies",
+      "reference": "all strategies share the identical daily date set",
+      "actual": {
+        "n_strategies": 4,
+        "n_distinct_date_sets": 1
+      },
+      "pass": true,
+      "notes": "daily_values.csv date columns per strategy"
+    },
+    {
+      "case": "baseline - exact cost-compounding identity - buy_hold",
+      "reference": "net_final == gross_final - sum(cost_i * growth_i) (tol 0.05)",
+      "actual": {
+        "exact_expected": 2520688.9,
+        "net_final": 2520688.9,
+        "dev": 0.0,
+        "naive_gap_net_minus(gross-costs)": -1523.21
+      },
+      "pass": true,
+      "notes": "growth_i measured on the gross daily curve from execution close to end; naive identity gap is expected (cost compounding), not a defect"
+    },
+    {
+      "case": "baseline - exact cost-compounding identity - cost_aware",
+      "reference": "net_final == gross_final - sum(cost_i * growth_i) (tol 0.05)",
+      "actual": {
+        "exact_expected": 4296067.33,
+        "net_final": 4296067.33,
+        "dev": 0.0,
+        "naive_gap_net_minus(gross-costs)": -22675.23
+      },
+      "pass": true,
+      "notes": "growth_i measured on the gross daily curve from execution close to end; naive identity gap is expected (cost compounding), not a defect"
+    },
+    {
+      "case": "baseline - exact cost-compounding identity - cost_free",
+      "reference": "net_final == gross_final - sum(cost_i * growth_i) (tol 0.05)",
+      "actual": {
+        "exact_expected": 4235034.62,
+        "net_final": 4235034.62,
+        "dev": 0.0003,
+        "naive_gap_net_minus(gross-costs)": -23106.39
+      },
+      "pass": true,
+      "notes": "growth_i measured on the gross daily curve from execution close to end; naive identity gap is expected (cost compounding), not a defect"
+    },
+    {
+      "case": "baseline - exact cost-compounding identity - equal_weight",
+      "reference": "net_final == gross_final - sum(cost_i * growth_i) (tol 0.05)",
+      "actual": {
+        "exact_expected": 2451649.5,
+        "net_final": 2451649.5,
+        "dev": 0.0001,
+        "naive_gap_net_minus(gross-costs)": -2880.03
+      },
+      "pass": true,
+      "notes": "growth_i measured on the gross daily curve from execution close to end; naive identity gap is expected (cost compounding), not a defect"
+    },
+    {
+      "case": "fresh - run_meta tickers match period_results weight columns",
+      "reference": "tickers == ['SPY', 'QQQ', 'GLD', 'AGG']",
+      "actual": [
+        "AGG",
+        "GLD",
+        "QQQ",
+        "SPY"
+      ],
+      "pass": true,
+      "notes": "from run_meta.json inputs and w_post_* column names"
+    },
+    {
+      "case": "fresh - initial capital matches first period value_pre",
+      "reference": "value_pre[period 0] == 2500000.0",
+      "actual": 2500000.0,
+      "pass": true,
+      "notes": "period_results.csv row 0"
+    },
+    {
+      "case": "fresh - strategy sets consistent across artifacts",
+      "reference": "summary == period_results == daily_values strategy sets",
+      "actual": {
+        "summary": [
+          "buy_hold",
+          "cost_aware",
+          "cost_free",
+          "equal_weight"
+        ],
+        "periods": [
+          "buy_hold",
+          "cost_aware",
+          "cost_free",
+          "equal_weight"
+        ],
+        "daily": [
+          "buy_hold",
+          "cost_aware",
+          "cost_free",
+          "equal_weight"
+        ]
+      },
+      "pass": true,
+      "notes": "summary.csv / period_results.csv / daily_values.csv"
+    },
+    {
+      "case": "fresh - weights sum to one (w_post) - buy_hold",
+      "reference": "sum_j w_post_j == 1 for every period (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "max |sum(w_post)-1| over 27 periods from period_results.csv"
+    },
+    {
+      "case": "fresh - weights sum to one (w_pre, after establishment) - buy_hold",
+      "reference": "sum_j w_pre_j == 1 for period_index > 0 (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "establishment period (idx 0) starts from cash (w_pre = 0)"
+    },
+    {
+      "case": "fresh - one-way turnover recomputed - buy_hold",
+      "reference": "turnover_i == 0.5 * sum_j |w_post - w_pre| (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "fresh - transaction costs recomputed - buy_hold",
+      "reference": "cost_i == V_pre_i * sum_j c_j |w_post - w_pre| (tol 0.01)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-ticker vector {'SPY': 0.0005, 'QQQ': 0.0008, 'GLD': 0.0012, 'AGG': 0.0006}; max |computed - reported| over 27 periods"
+    },
+    {
+      "case": "fresh - value_post == value_pre - cost - buy_hold",
+      "reference": "value_post_i == value_pre_i - cost_i (tol 0.02)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "fresh - holding-period net return chain - buy_hold",
+      "reference": "value_pre_{i+1}/value_post_i - 1 == period_net_return_i (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "checked 26 transitions (last period has no successor)"
+    },
+    {
+      "case": "fresh - net metrics recomputed from daily_values - buy_hold",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0034
+      },
+      "pass": true,
+      "notes": "recomputed from 1701 daily rows (full precision)"
+    },
+    {
+      "case": "fresh - gross metrics recomputed from daily_values - buy_hold",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0046
+      },
+      "pass": true,
+      "notes": "recomputed from 1701 daily rows (full precision)"
+    },
+    {
+      "case": "fresh - cumulative costs == sum of period costs - buy_hold",
+      "reference": "sum(cost_i) == cumulative_costs (tol 0.02)",
+      "actual": 1937.5,
+      "pass": true,
+      "notes": "period_results.csv costs summed"
+    },
+    {
+      "case": "fresh - total turnover == sum of period turnover - buy_hold",
+      "reference": "sum(turnover_i) == total_turnover (tol 1e-4)",
+      "actual": 0.5,
+      "pass": true,
+      "notes": "period_results.csv turnovers summed"
+    },
+    {
+      "case": "fresh - cumulative costs pct of initial capital - buy_hold",
+      "reference": "sum(cost_i)/V0 == cumulative_costs_pct (tol 1e-5)",
+      "actual": 0.000775,
+      "pass": true,
+      "notes": "initial capital 2,500,000"
+    },
+    {
+      "case": "fresh - n_periods consistent - buy_hold",
+      "reference": "count(period rows) == n_periods",
+      "actual": 27,
+      "pass": true,
+      "notes": "period_results.csv row count vs summary.csv n_periods"
+    },
+    {
+      "case": "fresh - weights sum to one (w_post) - cost_aware",
+      "reference": "sum_j w_post_j == 1 for every period (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "max |sum(w_post)-1| over 27 periods from period_results.csv"
+    },
+    {
+      "case": "fresh - weights sum to one (w_pre, after establishment) - cost_aware",
+      "reference": "sum_j w_pre_j == 1 for period_index > 0 (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "establishment period (idx 0) starts from cash (w_pre = 0)"
+    },
+    {
+      "case": "fresh - one-way turnover recomputed - cost_aware",
+      "reference": "turnover_i == 0.5 * sum_j |w_post - w_pre| (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "fresh - transaction costs recomputed - cost_aware",
+      "reference": "cost_i == V_pre_i * sum_j c_j |w_post - w_pre| (tol 0.01)",
+      "actual": 4.7e-05,
+      "pass": true,
+      "notes": "per-ticker vector {'SPY': 0.0005, 'QQQ': 0.0008, 'GLD': 0.0012, 'AGG': 0.0006}; max |computed - reported| over 27 periods"
+    },
+    {
+      "case": "fresh - value_post == value_pre - cost - cost_aware",
+      "reference": "value_post_i == value_pre_i - cost_i (tol 0.02)",
+      "actual": 0.0001,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "fresh - holding-period net return chain - cost_aware",
+      "reference": "value_pre_{i+1}/value_post_i - 1 == period_net_return_i (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "checked 26 transitions (last period has no successor)"
+    },
+    {
+      "case": "fresh - net metrics recomputed from daily_values - cost_aware",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0025
+      },
+      "pass": true,
+      "notes": "recomputed from 1701 daily rows (full precision)"
+    },
+    {
+      "case": "fresh - gross metrics recomputed from daily_values - cost_aware",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0004
+      },
+      "pass": true,
+      "notes": "recomputed from 1701 daily rows (full precision)"
+    },
+    {
+      "case": "fresh - cumulative costs == sum of period costs - cost_aware",
+      "reference": "sum(cost_i) == cumulative_costs (tol 0.02)",
+      "actual": 37802.16,
+      "pass": true,
+      "notes": "period_results.csv costs summed"
+    },
+    {
+      "case": "fresh - total turnover == sum of period turnover - cost_aware",
+      "reference": "sum(turnover_i) == total_turnover (tol 1e-4)",
+      "actual": 5.047429,
+      "pass": true,
+      "notes": "period_results.csv turnovers summed"
+    },
+    {
+      "case": "fresh - cumulative costs pct of initial capital - cost_aware",
+      "reference": "sum(cost_i)/V0 == cumulative_costs_pct (tol 1e-5)",
+      "actual": 0.015121,
+      "pass": true,
+      "notes": "initial capital 2,500,000"
+    },
+    {
+      "case": "fresh - n_periods consistent - cost_aware",
+      "reference": "count(period rows) == n_periods",
+      "actual": 27,
+      "pass": true,
+      "notes": "period_results.csv row count vs summary.csv n_periods"
+    },
+    {
+      "case": "fresh - weights sum to one (w_post) - cost_free",
+      "reference": "sum_j w_post_j == 1 for every period (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "max |sum(w_post)-1| over 27 periods from period_results.csv"
+    },
+    {
+      "case": "fresh - weights sum to one (w_pre, after establishment) - cost_free",
+      "reference": "sum_j w_pre_j == 1 for period_index > 0 (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "establishment period (idx 0) starts from cash (w_pre = 0)"
+    },
+    {
+      "case": "fresh - one-way turnover recomputed - cost_free",
+      "reference": "turnover_i == 0.5 * sum_j |w_post - w_pre| (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "fresh - transaction costs recomputed - cost_free",
+      "reference": "cost_i == V_pre_i * sum_j c_j |w_post - w_pre| (tol 0.01)",
+      "actual": 4.4e-05,
+      "pass": true,
+      "notes": "per-ticker vector {'SPY': 0.0005, 'QQQ': 0.0008, 'GLD': 0.0012, 'AGG': 0.0006}; max |computed - reported| over 27 periods"
+    },
+    {
+      "case": "fresh - value_post == value_pre - cost - cost_free",
+      "reference": "value_post_i == value_pre_i - cost_i (tol 0.02)",
+      "actual": 0.0001,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "fresh - holding-period net return chain - cost_free",
+      "reference": "value_pre_{i+1}/value_post_i - 1 == period_net_return_i (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "checked 26 transitions (last period has no successor)"
+    },
+    {
+      "case": "fresh - net metrics recomputed from daily_values - cost_free",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0017
+      },
+      "pass": true,
+      "notes": "recomputed from 1701 daily rows (full precision)"
+    },
+    {
+      "case": "fresh - gross metrics recomputed from daily_values - cost_free",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.003
+      },
+      "pass": true,
+      "notes": "recomputed from 1701 daily rows (full precision)"
+    },
+    {
+      "case": "fresh - cumulative costs == sum of period costs - cost_free",
+      "reference": "sum(cost_i) == cumulative_costs (tol 0.02)",
+      "actual": 39211.53,
+      "pass": true,
+      "notes": "period_results.csv costs summed"
+    },
+    {
+      "case": "fresh - total turnover == sum of period turnover - cost_free",
+      "reference": "sum(turnover_i) == total_turnover (tol 1e-4)",
+      "actual": 5.282623,
+      "pass": true,
+      "notes": "period_results.csv turnovers summed"
+    },
+    {
+      "case": "fresh - cumulative costs pct of initial capital - cost_free",
+      "reference": "sum(cost_i)/V0 == cumulative_costs_pct (tol 1e-5)",
+      "actual": 0.015685,
+      "pass": true,
+      "notes": "initial capital 2,500,000"
+    },
+    {
+      "case": "fresh - n_periods consistent - cost_free",
+      "reference": "count(period rows) == n_periods",
+      "actual": 27,
+      "pass": true,
+      "notes": "period_results.csv row count vs summary.csv n_periods"
+    },
+    {
+      "case": "fresh - weights sum to one (w_post) - equal_weight",
+      "reference": "sum_j w_post_j == 1 for every period (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "max |sum(w_post)-1| over 27 periods from period_results.csv"
+    },
+    {
+      "case": "fresh - weights sum to one (w_pre, after establishment) - equal_weight",
+      "reference": "sum_j w_pre_j == 1 for period_index > 0 (tol 1e-5)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "establishment period (idx 0) starts from cash (w_pre = 0)"
+    },
+    {
+      "case": "fresh - one-way turnover recomputed - equal_weight",
+      "reference": "turnover_i == 0.5 * sum_j |w_post - w_pre| (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "fresh - transaction costs recomputed - equal_weight",
+      "reference": "cost_i == V_pre_i * sum_j c_j |w_post - w_pre| (tol 0.01)",
+      "actual": 4.5e-05,
+      "pass": true,
+      "notes": "per-ticker vector {'SPY': 0.0005, 'QQQ': 0.0008, 'GLD': 0.0012, 'AGG': 0.0006}; max |computed - reported| over 27 periods"
+    },
+    {
+      "case": "fresh - value_post == value_pre - cost - equal_weight",
+      "reference": "value_post_i == value_pre_i - cost_i (tol 0.02)",
+      "actual": 0.0001,
+      "pass": true,
+      "notes": "per-period, aggregated as max absolute deviation"
+    },
+    {
+      "case": "fresh - holding-period net return chain - equal_weight",
+      "reference": "value_pre_{i+1}/value_post_i - 1 == period_net_return_i (tol 1e-4)",
+      "actual": 0.0,
+      "pass": true,
+      "notes": "checked 26 transitions (last period has no successor)"
+    },
+    {
+      "case": "fresh - net metrics recomputed from daily_values - equal_weight",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0011
+      },
+      "pass": true,
+      "notes": "recomputed from 1701 daily rows (full precision)"
+    },
+    {
+      "case": "fresh - gross metrics recomputed from daily_values - equal_weight",
+      "reference": "cum/cagr/vol/sharpe/mdd/final recomputed == summary.csv (tol 1e-4 / 0.01)",
+      "actual": {
+        "max_dev_metric": 0.0,
+        "final_dev": 0.0031
+      },
+      "pass": true,
+      "notes": "recomputed from 1701 daily rows (full precision)"
+    },
+    {
+      "case": "fresh - cumulative costs == sum of period costs - equal_weight",
+      "reference": "sum(cost_i) == cumulative_costs (tol 0.02)",
+      "actual": 5505.54,
+      "pass": true,
+      "notes": "period_results.csv costs summed"
+    },
+    {
+      "case": "fresh - total turnover == sum of period turnover - equal_weight",
+      "reference": "sum(turnover_i) == total_turnover (tol 1e-4)",
+      "actual": 1.127689,
+      "pass": true,
+      "notes": "period_results.csv turnovers summed"
+    },
+    {
+      "case": "fresh - cumulative costs pct of initial capital - equal_weight",
+      "reference": "sum(cost_i)/V0 == cumulative_costs_pct (tol 1e-5)",
+      "actual": 0.002202,
+      "pass": true,
+      "notes": "initial capital 2,500,000"
+    },
+    {
+      "case": "fresh - n_periods consistent - equal_weight",
+      "reference": "count(period rows) == n_periods",
+      "actual": 27,
+      "pass": true,
+      "notes": "period_results.csv row count vs summary.csv n_periods"
+    },
+    {
+      "case": "fresh - period_results has expected columns",
+      "reference": "required columns present: strategy, period_index, rebalance_date, execution_date, value_pre, value_post, cost, turnover, period_net_return, period_gross_return, solver",
+      "actual": {
+        "missing": []
+      },
+      "pass": true,
+      "notes": "period_results.csv schema"
+    },
+    {
+      "case": "fresh - daily_values sane (dates span, positive values)",
+      "reference": "net/gross > 0 for every row; date span reported",
+      "actual": {
+        "first": "2018-03-29",
+        "last": "2024-12-31",
+        "all_positive": true
+      },
+      "pass": true,
+      "notes": "daily_values.csv net/gross columns strictly positive"
+    },
+    {
+      "case": "fresh - run_meta end_date matches last daily value date",
+      "reference": "end_date == 2024-12-31",
+      "actual": "2024-12-31",
+      "pass": true,
+      "notes": "run_meta.json inputs.end_date vs daily_values.csv last date"
+    },
+    {
+      "case": "fresh - run_meta mode == compare",
+      "reference": "mode == compare",
+      "actual": "compare",
+      "pass": true,
+      "notes": "fresh case ran the strategy comparison"
+    },
+    {
+      "case": "fresh - sensitivity.json structure valid",
+      "reference": "cost_sweep [5,10,20,30,50]; gamma_sweep [1,2,5,7,10]; finite; costs_pct increasing",
+      "actual": {
+        "cost_bps": [
+          5.0,
+          10.0,
+          20.0,
+          30.0,
+          50.0
+        ],
+        "gamma": [
+          1.0,
+          2.0,
+          5.0,
+          7.0,
+          10.0
+        ],
+        "finite": true,
+        "costs_pct_increasing": true
+      },
+      "pass": true,
+      "notes": "sensitivity.json sweeps"
+    },
+    {
+      "case": "fresh - compare_result.json structure valid",
+      "reference": "keys == disclosures/executions/sensitivity/signals/strategies; strategies match summary",
+      "actual": {
+        "keys": [
+          "disclosures",
+          "executions",
+          "sensitivity",
+          "signals",
+          "strategies"
+        ],
+        "strategies": [
+          "buy_hold",
+          "cost_aware",
+          "cost_free",
+          "equal_weight"
+        ]
+      },
+      "pass": true,
+      "notes": "compare_result.json (strategy comparison payload)"
+    },
+    {
+      "case": "fresh - long-only weights (w >= 0)",
+      "reference": "all w_pre / w_post >= -1e-8 (no short positions)",
+      "actual": {
+        "min_w_pre": 0.0,
+        "min_w_post": 0.0
+      },
+      "pass": true,
+      "notes": "period_results.csv weight columns; tolerance absorbs solver 1e-9 noise"
+    },
+    {
+      "case": "fresh - signal dates strictly precede execution dates",
+      "reference": "execution_date > rebalance_date for every row",
+      "actual": {
+        "n_rows": 108,
+        "min_gap_days": 1
+      },
+      "pass": true,
+      "notes": "trades happen on the next trading day after the quarter-end signal (no same-day execution)"
+    },
+    {
+      "case": "fresh - execution is the next available trading day after signal",
+      "reference": "execution_date in common calendar; no common trading date strictly between signal and execution",
+      "actual": {
+        "exec_in_calendar": 108,
+        "rows_with_intervening_date": 0
+      },
+      "pass": true,
+      "notes": "verified against data/market common trading calendar"
+    },
+    {
+      "case": "fresh - design window uses only data before the signal (no look-ahead)",
+      "reference": "design_n_obs constant, <= count(common dates < signal), within [design_window_days-2, design_window_days]",
+      "actual": {
+        "design_window_days": 756,
+        "design_n_obs_min": 755,
+        "design_n_obs_max": 755,
+        "n_rows_with_obs": 54,
+        "min_avail_before_signal": 815
+      },
+      "pass": true,
+      "notes": "design_n_obs defined on 54 rows (optimizer strategies); estimates at signal t use prices <= t only"
+    },
+    {
+      "case": "fresh - net <= gross within each strategy",
+      "reference": "net(t) <= gross(t) for every row of every strategy (tol 1e-6)",
+      "actual": {
+        "net_le_gross": true
+      },
+      "pass": true,
+      "notes": "transaction costs only ever reduce net value vs the gross curve"
+    },
+    {
+      "case": "fresh - benchmark dates aligned across strategies",
+      "reference": "all strategies share the identical daily date set",
+      "actual": {
+        "n_strategies": 4,
+        "n_distinct_date_sets": 1
+      },
+      "pass": true,
+      "notes": "daily_values.csv date columns per strategy"
+    },
+    {
+      "case": "fresh - exact cost-compounding identity - buy_hold",
+      "reference": "net_final == gross_final - sum(cost_i * growth_i) (tol 0.05)",
+      "actual": {
+        "exact_expected": 5601490.4,
+        "net_final": 5601490.4,
+        "dev": 0.0,
+        "naive_gap_net_minus(gross-costs)": -2407.02
+      },
+      "pass": true,
+      "notes": "growth_i measured on the gross daily curve from execution close to end; naive identity gap is expected (cost compounding), not a defect"
+    },
+    {
+      "case": "fresh - exact cost-compounding identity - cost_aware",
+      "reference": "net_final == gross_final - sum(cost_i * growth_i) (tol 0.05)",
+      "actual": {
+        "exact_expected": 6250184.31,
+        "net_final": 6250184.31,
+        "dev": 0.0001,
+        "naive_gap_net_minus(gross-costs)": -18336.85
+      },
+      "pass": true,
+      "notes": "growth_i measured on the gross daily curve from execution close to end; naive identity gap is expected (cost compounding), not a defect"
+    },
+    {
+      "case": "fresh - exact cost-compounding identity - cost_free",
+      "reference": "net_final == gross_final - sum(cost_i * growth_i) (tol 0.05)",
+      "actual": {
+        "exact_expected": 6167907.27,
+        "net_final": 6167907.27,
+        "dev": 0.0003,
+        "naive_gap_net_minus(gross-costs)": -19068.92
+      },
+      "pass": true,
+      "notes": "growth_i measured on the gross daily curve from execution close to end; naive identity gap is expected (cost compounding), not a defect"
+    },
+    {
+      "case": "fresh - exact cost-compounding identity - equal_weight",
+      "reference": "net_final == gross_final - sum(cost_i * growth_i) (tol 0.05)",
+      "actual": {
+        "exact_expected": 5407306.43,
+        "net_final": 5407306.43,
+        "dev": 0.0005,
+        "naive_gap_net_minus(gross-costs)": -4172.65
+      },
+      "pass": true,
+      "notes": "growth_i measured on the gross daily curve from execution close to end; naive identity gap is expected (cost compounding), not a defect"
+    },
+    {
+      "case": "cross-scope - fresh case is a distinct configuration",
+      "reference": "ticker subset of baseline universe; capital, end date, gamma differ",
+      "actual": {
+        "baseline_tickers": [
+          "AGG",
+          "EFA",
+          "GLD",
+          "IWM",
+          "QQQ",
+          "SPY"
+        ],
+        "fresh_tickers": [
+          "AGG",
+          "GLD",
+          "QQQ",
+          "SPY"
+        ],
+        "baseline_capital": 1000000.0,
+        "fresh_capital": 2500000.0,
+        "fresh_gamma": 3.0,
+        "fresh_tau": 2.0,
+        "fresh_end": "2024-12-31"
+      },
+      "pass": true,
+      "notes": "fresh case: SPY/QQQ/GLD/AGG, 2.5M capital, end 2024-12-31, gamma=3, tau=2, per-ticker costs [5,8,12,6] bps"
+    }
+  ],
+  "summary": {
+    "total": 133,
+    "passed": 133,
+    "failed": 0
+  },
+  "files": {
+    "script": "scripts/independent_verify.py",
+    "outputs": "reports/independent_verify/"
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ app_name }} — Demo Report</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #0A0F1E; color: #E2E8F0; margin: 32px; }
+  .banner { background: #F59E0B; color: #0A0F1E; padding: 10px 14px; border-radius: 6px; font-weight: 700; margin-bottom: 20px; }
+  h1 { color: #2DD4BF; }
+  h2 { color: #94A3B8; border-bottom: 1px solid #18203A; padding-bottom: 6px; margin-top: 28px; }
+  .card { background: #10172B; border: 1px solid #18203A; border-radius: 8px; padding: 16px; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #18203A; padding: 8px 10px; text-align: left; }
+  th { color: #94A3B8; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .muted { color: #64748B; font-size: 0.85em; }
+</style>
+</head>
+<body>
+  <div class="banner">DEMO REPORT — {{ sample_label }}</div>
+  <h1>{{ app_name }}</h1>
+  <p class="muted">Version {{ version }} · Stage B demonstration report generated with Jinja2.</p>
+
+  <h2>1. Overview</h2>
+  <div class="card">
+    <p>Evaluation period: {{ start_date }} → {{ end_date }} ({{ rows_count }} trading rows)</p>
+    <p>Tickers: {{ tickers | join(", ") }}</p>
+    <p>Total portfolio value (sample): <strong>${{ "{:,.2f}".format(total_value) }}</strong></p>
+    <table>
+      <tr><th>Metric</th><th class="num">Value</th></tr>
+      <tr><td>Annualised return</td><td class="num">{{ "{:.2%}".format(annualized_return) }}</td></tr>
+      <tr><td>Annualised volatility</td><td class="num">{{ "{:.2%}".format(annualized_volatility) }}</td></tr>
+      <tr><td>Sharpe ratio</td><td class="num">{{ "%.4f"|format(sharpe_ratio) if sharpe_ratio is not none else "n/a" }}</td></tr>
+      <tr><td>Maximum drawdown</td><td class="num">{{ "{:.2%}".format(max_drawdown) }}</td></tr>
+    </table>
+  </div>
+
+  <h2>2. Sample Allocations (illustrative drift)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Ticker</th><th class="num">Current weight</th><th class="num">Target (equal) weight</th><th class="num">Drift</th></tr>
+      {% for row in allocation_rows %}
+      <tr>
+        <td>{{ row.ticker }}</td>
+        <td class="num">{{ "{:.2%}".format(row.current) }}</td>
+        <td class="num">{{ "{:.2%}".format(row.target) }}</td>
+        <td class="num">{{ "%+.2%".format(row.drift) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <p>Turnover to rebalance to target: {{ "{:.2%}".format(turnover_to_target) }}</p>
+    <p>Indicative illustrative cost at {{ indicative_cost_rate_bps }} bps: ${{ "{:,.2f}".format(indicative_cost) }}</p>
+  </div>
+
+  <h2>3. Status</h2>
+  <div class="card">
+    <p class="muted">The optimisation, backtesting, comparison and AI engines are <strong>not implemented</strong>
+    in Stage B. This report contains only synthetic sample data. It will be replaced by the
+    full financial analysis report once the engine is integrated.</p>
+  </div>
+</body>
+</html>

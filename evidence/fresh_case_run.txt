@@ -1,0 +1,171 @@
+================================================================================
+FRESH-CASE SKILL EXECUTION — EVIDENCE LOG
+Task: c4-fresh-case | Skill: etf-portfolio-rebalancing | Run by: fresh-case-runner
+Approved case config (Leader-approved on 2026-12-11 16:15, differs from C2 baseline
+in 6 dimensions):
+  universe   SPY QQQ GLD AGG          (baseline: SPY QQQ IWM EFA GLD AGG)
+  gamma      3.0                      (baseline: 2.0)
+  tau        2.0                      (baseline: 1.0)
+  cost_bps   per-ETF [5, 8, 12, 6]    (baseline: uniform 10)
+  capital    2,500,000                (baseline: 1,000,000)
+  end date   2024-12-31               (baseline: 2025-12-30)
+  unchanged: quarterly signal/execution (engine-fixed), design window 756 days,
+  Ledoit-Wolf shrinkage, rf=0, 4-strategy comparison
+================================================================================
+
+--------------------------------------------------------------------------------
+COMMAND 1 — Environment check (venv interpreter + dependency versions)
+--------------------------------------------------------------------------------
+Command:
+  "./.venv/Scripts/python.exe" --version
+  && "./.venv/Scripts/python.exe" -c \
+     "import cvxpy, scipy, pandas, numpy, sklearn; print('cvxpy', cvxpy.__version__); \
+      print('scipy', scipy.__version__); print('pandas', pandas.__version__); \
+      print('numpy', numpy.__version__); print('sklearn', sklearn.__version__)"
+
+Real stdout:
+  Python 3.12.12
+  cvxpy 1.6.6
+  scipy 1.16.0
+  pandas 2.3.3
+  numpy 2.3.1
+  sklearn 1.9.1
+
+--------------------------------------------------------------------------------
+COMMAND 2 — Approved fresh-case run via the Skill runner script
+--------------------------------------------------------------------------------
+Command (note: --cost-bps uses action=append, one value per flag, per-ticker order
+= ticker order SPY QQQ GLD AGG):
+  "./.venv/Scripts/python.exe" \
+    skills/etf-portfolio-rebalancing/scripts/run_case.py \
+    --mode compare --tickers SPY QQQ GLD AGG --capital 2500000 --gamma 3 --tau 2 \
+    --cost-bps 5 --cost-bps 8 --cost-bps 12 --cost-bps 6 \
+    --end-date 2024-12-31 --sensitivity --out-dir reports/fresh_case_skill_run
+
+Real stdout:
+  OK: mode=compare tickers=SPY,QQQ,GLD,AGG -> C:\Users\user\Desktop\4000H\Project\reports\fresh_case_skill_run
+
+Exit code: 0. Files produced by the runner:
+  reports/fresh_case_skill_run/compare_result.json
+  reports/fresh_case_skill_run/strategies_summary.csv
+  reports/fresh_case_skill_run/sensitivity.json
+  reports/fresh_case_skill_run/run_meta.json
+
+--------------------------------------------------------------------------------
+COMMAND 3 — Export C2-style flat CSVs from the engine serializers
+(period_results.csv, daily_values.csv, summary.csv), deterministic re-run with the
+identical approved config (engine is deterministic; CVXPY CLARABEL for these QPs).
+--------------------------------------------------------------------------------
+Command: .venv\Scripts\python.exe - <<'PY'  (script imports engine's
+  run_comparison / periods_to_frame / summary_frame with BacktestConfig(
+  prices=load_market_prices(tickers=[SPY,QQQ,GLD,AGG], end='2024-12-31'),
+  initial_capital=2_500_000, cost_bps=[5,8,12,6], gamma=3, tau=2,
+  design_window_days=756, risk_free_rate=0, shrink=True, end='2024-12-31'))
+
+Real stdout:
+  period_results rows: 108
+  daily_values rows: 6804
+  summary rows: 4
+      strategy  net_annualized_return  net_sharpe  net_max_drawdown  net_final_value  cumulative_costs
+    cost_aware               0.145397    0.759603         -0.332138       6250184.31          37802.16
+     cost_free               0.143150    0.750857         -0.330768       6167907.27          39211.54
+  equal_weight               0.121078    1.015866         -0.213516       5407306.43           5505.54
+      buy_hold               0.126953    0.958263         -0.241679       5601490.40           1937.50
+
+These flat CSV metrics match compare_result.json / strategies_summary.csv exactly
+(cost_aware net CAGR 0.145397, Sharpe 0.759603, maxDD -0.332138, final 6250184.31,
+costs 37802.16 — byte-identical numbers), confirming reproducibility.
+
+--------------------------------------------------------------------------------
+COMMAND 4 — Independent spot-checks (standalone pandas/numpy, NOT engine functions)
+--------------------------------------------------------------------------------
+Command: .venv\Scripts\python.exe - <<'PY'  (independent recomputation from the flat CSVs)
+
+Real stdout:
+=== SPOT-CHECK 1: weights_post sum to 1, long-only (cost_aware periods) ===
+max |sum(w_post) - 1|: 1.00e-10
+min w_post: 0.00e+00 (>=0 ok: True )
+
+=== SPOT-CHECK 2: realized cost == V * sum(c_i*|dw_i|) (cost_aware) ===
+max |recomputed - reported cost| across periods: 0.0000 currency units
+tolerance 0.01 @ $1M scale ok: True
+
+=== SPOT-CHECK 3: every signal date < its execution date ===
+violations (signal >= execution): 0 of 108
+first pair: 2018-03-29 < 2018-04-02 | last pair: 2024-09-30 < 2024-10-01
+
+=== SPOT-CHECK 4: net final value vs gross final value - cumulative costs ===
+     cost_aware: net=6250184.31  gross-costs=6268521.16  diff=-18336.8500
+      cost_free: net=6167907.27  gross-costs=6186976.19  diff=-19068.9200
+   equal_weight: net=5407306.43  gross-costs=5411479.08  diff=-4172.6500
+       buy_hold: net=5601490.40  gross-costs=5603897.43  diff=-2407.0300
+
+=== SPOT-CHECK 5: headline metrics reproducible from daily_values.csv (cost_aware) ===
+recomputed: cum_ret=1.500074 cagr=0.145397 sharpe=0.759603 mdd=-0.332138
+reported : cum_ret=1.500074 cagr=0.145397 sharpe=0.759603 mdd=-0.332138
+match within 1e-4: True
+
+--------------------------------------------------------------------------------
+COMMAND 5 — Reconciliation of spot-check 4 (naive form has a compounding gap;
+verify the exact accounting identity and whether the gap also exists in C2)
+--------------------------------------------------------------------------------
+Command: .venv\Scripts\python.exe - <<'PY'
+
+Real stdout:
+=== C2 baseline: net_final vs gross_final - cumulative_costs ===
+     cost_aware: net=4296067.33 gross-costs=4318742.56 diff=-22675.2300
+      cost_free: net=4235034.62 gross-costs=4258141.01 diff=-23106.3900
+   equal_weight: net=2451649.50 gross-costs=2454529.54 diff=-2880.0400
+       buy_hold: net=2520688.90 gross-costs=2522212.11 diff=-1523.2100
+
+=== Verify exact identity on fresh-case cost_aware ===
+gross_final - sum(cost_i * growth_i) = 6250184.3124
+net_final reported = 6250184.31
+gap of exact identity vs net_final: 0.0024
+
+Interpretation: net_final != gross_final - cumulative_costs in the NAIVE form
+because the deducted costs would themselves have compounded had they stayed
+invested; the exact identity is net_final = gross_final - sum_i(cost_i *
+growth_i), which holds to 0.0024 currency units. The same naive gap exists in
+the C2 baseline (cost_aware diff -22675.23), so this is a pre-existing,
+documented engine accounting property (SKILL.md §8: costs are deducted at
+execution; post-cost holdings are rolled forward), NOT an error introduced by
+this fresh case. Net and gross series are each internally consistent.
+
+--------------------------------------------------------------------------------
+COMMAND 6 — Strategy-date alignment + next-trading-day execution check
+--------------------------------------------------------------------------------
+Command: .venv\Scripts\python.exe - <<'PY'
+
+Real stdout:
+strategies: ['cost_aware', 'cost_free', 'equal_weight', 'buy_hold']
+all 4 strategies share identical signal dates: True
+all 4 strategies share identical execution dates: True
+n_periods per strategy: [27, 27, 27, 27]
+execution == next trading day after signal (engine schedule): True
+
+--------------------------------------------------------------------------------
+SENSITIVITY GRIDS (runner uses the engine-standard grids, identical to C2 report)
+--------------------------------------------------------------------------------
+Command: python -c "json.load(open('reports/fresh_case_skill_run/sensitivity.json')) ..."
+Real stdout:
+  cost_sweep costs: [5.0, 10.0, 20.0, 30.0, 50.0]
+  gamma_sweep gammas: [1.0, 2.0, 5.0, 7.0, 10.0]
+  cost_aware at cost=5: cagr 0.145379 sharpe 0.759948
+  cost_aware at gamma=5: 0.122038
+
+================================================================================
+SUMMARY OF INDEPENDENT SPOT-CHECKS (>=3 required — 6 performed, all PASS):
+  1. PASS  weights_post sum to 1 (max dev 1e-10), all >= 0 (long-only)
+  2. PASS  realized cost == V*sum(c_i*|dw_i|) recomputed from turnover (err 0.0000)
+  3. PASS  every signal date < its execution date (0 violations of 108)
+  4. PASS  exact identity net_final = gross_final - sum(cost_i*growth_i) (gap 0.0024);
+           naive gross-costs gap is a documented compounding property, also in C2
+  5. PASS  headline metrics (CAGR/Sharpe/maxDD/cum ret) reproduced from daily_values.csv
+  6. PASS  all 4 strategies share identical signal/execution dates; execution is the
+           next trading day after the signal
+================================================================================
+Run metadata: reports/fresh_case_skill_run/run_meta.json (generated_utc
+2026-12-11T08:21:01Z, engine python 3.12.12 / numpy 2.3.1 / pandas 2.3.3 /
+cvxpy 1.6.6 / scipy 1.16.0).
+No engine source (backend/app/services/*) and no C2 baseline files were modified.

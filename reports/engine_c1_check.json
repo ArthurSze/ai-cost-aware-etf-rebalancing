@@ -1,0 +1,319 @@
+{
+  "generated_utc": "2026-12-10T19:10:55.298381+00:00",
+  "confirmation": {
+    "universe": [
+      "SPY",
+      "QQQ",
+      "IWM",
+      "EFA",
+      "GLD",
+      "AGG"
+    ],
+    "period_requested": "2015-01-01..2025-12-31",
+    "price_frequency": "daily adjusted close",
+    "rebalancing": "quarterly (walk-forward evaluation in C2)",
+    "design_window_years": 3,
+    "cost_bps_sensitivity": [
+      5,
+      10,
+      20,
+      30,
+      50
+    ],
+    "gamma_sensitivity": [
+      1,
+      2,
+      5,
+      7,
+      10
+    ]
+  },
+  "notes": [
+    "Single-period engine verification; multi-period walk-forward is C2.",
+    "Real market data from data/market (provenance.json); labelled accordingly."
+  ],
+  "data": {
+    "tickers": [
+      "AGG",
+      "EFA",
+      "GLD",
+      "IWM",
+      "QQQ",
+      "SPY"
+    ],
+    "common_dates": 2765,
+    "first_date": "2015-01-02",
+    "last_date": "2025-12-30",
+    "missing_close_total": 0,
+    "prices_positive": true,
+    "prices_finite": true,
+    "max_abs_daily_return": 0.13266941929210896,
+    "adjusted_price_consistency": {
+      "source": "auto_adjust=True (splits + dividends) via yfinance",
+      "spot_checks": [
+        "no non-positive prices",
+        "no NaN after inner-join alignment",
+        "daily |return| below 0.5 sanity bound (no residual split artifacts)"
+      ],
+      "max_abs_daily_return_ok": true
+    },
+    "limitation": "Last available trading date is 2025-12-30 (2025-12-31 not yet published/available from the provider); period is otherwise complete."
+  },
+  "estimation": {
+    "window_start": "2023-01-03",
+    "window_end": "2025-12-30",
+    "n_obs": 750,
+    "annualization": 252,
+    "shrinkage": {
+      "applied": true,
+      "intensity": 0.9688362382530332
+    },
+    "mu_annualized_pct": [
+      4.68,
+      16.909,
+      29.799,
+      15.546,
+      31.198,
+      22.331
+    ],
+    "vol_annualized_pct": [
+      6.523,
+      14.402,
+      16.325,
+      21.1,
+      19.878,
+      15.374
+    ],
+    "corr_matrix": [
+      [
+        1.0,
+        0.224,
+        0.256,
+        0.155,
+        0.1,
+        0.114
+      ],
+      [
+        0.224,
+        1.0,
+        0.268,
+        0.687,
+        0.66,
+        0.731
+      ],
+      [
+        0.256,
+        0.268,
+        1.0,
+        0.089,
+        0.072,
+        0.078
+      ],
+      [
+        0.155,
+        0.687,
+        0.089,
+        1.0,
+        0.687,
+        0.786
+      ],
+      [
+        0.1,
+        0.66,
+        0.072,
+        0.687,
+        1.0,
+        0.922
+      ],
+      [
+        0.114,
+        0.731,
+        0.078,
+        0.786,
+        0.922,
+        1.0
+      ]
+    ],
+    "shrinkage_changed_vol": true
+  },
+  "rebalance_snapshot": {
+    "gamma": 2.0,
+    "tau": 1.0,
+    "cost_bps": 10.0,
+    "w_old": "equal weight",
+    "weights_cvxpy": {
+      "SPY": 0.0,
+      "QQQ": 0.0,
+      "IWM": 0.490852,
+      "EFA": 0.0,
+      "GLD": 0.509148,
+      "AGG": 0.0
+    },
+    "weights_slsqp": {
+      "SPY": 0.0,
+      "QQQ": 0.0,
+      "IWM": 0.490851,
+      "EFA": 0.0,
+      "GLD": 0.509149,
+      "AGG": 0.0
+    },
+    "max_abs_weight_diff": 8.319917277344047e-08,
+    "expected_return_ann_pct": 30.511,
+    "expected_vol_ann_pct": 13.354,
+    "one_way_turnover": 0.666667,
+    "realized_cost_per_100k": 133.33,
+    "trades": [
+      {
+        "asset": "SPY",
+        "direction": "sell",
+        "weight_change": -0.166667
+      },
+      {
+        "asset": "QQQ",
+        "direction": "sell",
+        "weight_change": -0.166667
+      },
+      {
+        "asset": "IWM",
+        "direction": "buy",
+        "weight_change": 0.324185
+      },
+      {
+        "asset": "EFA",
+        "direction": "sell",
+        "weight_change": -0.166667
+      },
+      {
+        "asset": "GLD",
+        "direction": "buy",
+        "weight_change": 0.342482
+      },
+      {
+        "asset": "AGG",
+        "direction": "sell",
+        "weight_change": -0.166667
+      }
+    ]
+  },
+  "sensitivity_snapshots": {
+    "cost_bps": [
+      {
+        "cost_bps": 5,
+        "one_way_turnover": 0.666667,
+        "realized_cost_per_100k": 66.67
+      },
+      {
+        "cost_bps": 10,
+        "one_way_turnover": 0.666667,
+        "realized_cost_per_100k": 133.33
+      },
+      {
+        "cost_bps": 20,
+        "one_way_turnover": 0.666667,
+        "realized_cost_per_100k": 266.67
+      },
+      {
+        "cost_bps": 30,
+        "one_way_turnover": 0.666667,
+        "realized_cost_per_100k": 400.0
+      },
+      {
+        "cost_bps": 50,
+        "one_way_turnover": 0.666667,
+        "realized_cost_per_100k": 666.67
+      }
+    ],
+    "gamma": [
+      {
+        "gamma": 1,
+        "expected_vol_ann_pct": 14.219,
+        "one_way_turnover": 0.666667
+      },
+      {
+        "gamma": 2,
+        "expected_vol_ann_pct": 13.354,
+        "one_way_turnover": 0.666667
+      },
+      {
+        "gamma": 5,
+        "expected_vol_ann_pct": 13.101,
+        "one_way_turnover": 0.666667
+      },
+      {
+        "gamma": 7,
+        "expected_vol_ann_pct": 13.077,
+        "one_way_turnover": 0.666667
+      },
+      {
+        "gamma": 10,
+        "expected_vol_ann_pct": 13.065,
+        "one_way_turnover": 0.666667
+      }
+    ],
+    "warning": "single-period snapshots, not a backtest (C2)"
+  },
+  "independent_recalc": {
+    "module": {
+      "turnover": 0.6666666666662658,
+      "cost": 0.0013333333333325318
+    },
+    "plain_numpy": {
+      "turnover": 0.6666666666662658,
+      "cost": 0.0013333333333325318
+    },
+    "match": true
+  },
+  "closed_form_check": {
+    "analytic_weights": [
+      0.541666667,
+      0.458333333
+    ],
+    "analytic_objective": -0.065208333,
+    "cvxpy_weights": [
+      0.541666689,
+      0.458333311
+    ],
+    "slsqp_weights": [
+      0.541666673,
+      0.458333327
+    ],
+    "max_abs_weight_diff": 1.5620674531646728e-08,
+    "analytic_match": true
+  },
+  "zero_checks": {
+    "zero_trade_at_optimum": {
+      "one_way_turnover": 1.5005080511443225e-12,
+      "realized_cost": 1.5005080511443225e-14
+    },
+    "note": "At the exact optimum with high costs the optimizer holds the sleeve unchanged (turnover and realized cost ~ 0); tau never enters realized cost."
+  },
+  "solver_comparison": {
+    "hand_case": {
+      "ok": true,
+      "max_abs_weight_diff": 1.5620674531646728e-08,
+      "objective_diff": 2.6922908347160046e-15,
+      "weight_tol": 1e-06,
+      "objective_tol": 1e-05,
+      "cvxpy": {
+        "weights": [
+          0.5416666888841263,
+          0.45833331111579134
+        ],
+        "objective": -0.06520833333333063,
+        "solver": "CLARABEL"
+      },
+      "slsqp": {
+        "weights": [
+          0.541666673263534,
+          0.4583333267364659
+        ],
+        "objective": -0.06520833333333333,
+        "solver": "SLSQP"
+      }
+    },
+    "baseline_case": {
+      "max_abs_weight_diff": 8.319917277344047e-08,
+      "tolerance_documented": 0.0005
+    }
+  }
+}

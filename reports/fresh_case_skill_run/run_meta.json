@@ -1,0 +1,59 @@
+{
+  "skill": "etf-portfolio-rebalancing",
+  "mode": "compare",
+  "generated_utc": "2026-12-11T08:21:01.814756+00:00",
+  "inputs": {
+    "tickers": [
+      "SPY",
+      "QQQ",
+      "GLD",
+      "AGG"
+    ],
+    "start_date": null,
+    "end_date": "2024-12-31",
+    "initial_capital": 2500000.0,
+    "gamma": 3.0,
+    "tau": 2.0,
+    "cost_bps": [
+      5.0,
+      8.0,
+      12.0,
+      6.0
+    ],
+    "w_old": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "design_window_days": 756,
+    "strategy": "cost_aware",
+    "sensitivity": true,
+    "risk_free_rate": 0.0,
+    "max_position": null,
+    "turnover_max": null,
+    "shrink": true
+  },
+  "data": {
+    "source": "data/market (real historical daily adjusted closes, auto_adjust=True)",
+    "common_dates": 2516,
+    "first_date": "2015-01-02",
+    "last_date": "2024-12-31"
+  },
+  "engine_versions": {
+    "python": "3.12.12",
+    "numpy": "2.3.1",
+    "pandas": "2.3.3",
+    "cvxpy": "1.6.6",
+    "scipy": "1.16.0"
+  },
+  "output_files": [
+    "compare_result.json",
+    "daily_values.csv",
+    "period_results.csv",
+    "run_meta.json",
+    "sensitivity.json",
+    "strategies_summary.csv",
+    "summary.csv"
+  ]
+}

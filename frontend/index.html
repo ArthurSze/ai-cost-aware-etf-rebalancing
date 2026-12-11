@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ETF Rebalance — Cost-Aware Portfolio Rebalancing</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- Vendored libraries (pinned versions, offline-capable) -->
+  <script src="assets/vendor/vue.global.prod.js"></script>
+  <script src="assets/vendor/echarts.min.js"></script>
+
+  <!-- Core helpers -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+
+  <!-- Pages (registered before bootApp) -->
+  <script src="pages/dashboard.js"></script>
+  <script src="pages/portfolio.js"></script>
+  <script src="pages/settings.js"></script>
+  <script src="pages/optimize.js"></script>
+  <script src="pages/compare.js"></script>
+  <script src="pages/backtest.js"></script>
+  <script src="pages/analyst.js"></script>
+  <script src="pages/reports.js"></script>
+
+  <script>window.bootApp();</script>
+</body>
+</html>

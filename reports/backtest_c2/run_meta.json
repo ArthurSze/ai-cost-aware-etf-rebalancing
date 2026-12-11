@@ -1,0 +1,50 @@
+{
+  "generated_utc": "2026-12-10T20:36:07.706146+00:00",
+  "inputs": {
+    "universe": [
+      "SPY",
+      "QQQ",
+      "IWM",
+      "EFA",
+      "GLD",
+      "AGG"
+    ],
+    "prices": "data/market (real historical daily adjusted closes)",
+    "price_dates": "2015-01-02 .. 2025-12-30",
+    "common_dates": 2765,
+    "initial_capital": 1000000.0,
+    "design_window_days": 756,
+    "rebalance": "signal = last trading day of each calendar quarter; execution = next trading day after the signal",
+    "risk_free_rate": 0.0,
+    "shrinkage": "Ledoit-Wolf"
+  },
+  "warm_up": {
+    "note": "The first 3 years (2015-01-02 .. ~2018-Q1) are used ONLY as the initial design window; evaluation starts at the first feasible quarter-end signal.",
+    "first_signal": "2018-03-29",
+    "first_execution": "2018-04-02",
+    "last_signal": "2025-09-30",
+    "last_execution": "2025-10-01"
+  },
+  "timing": {
+    "note": "At each signal date t (quarter-end, after close) mu/Sigma are estimated using ONLY prices <= t and the target is chosen. Execution happens on the next available trading day at that day's closing price; transaction costs are deducted at execution; post-cost holdings are marked at the execution price; holding-period returns start after execution. The same convention applies to all four strategies.",
+    "execution_price_convention": "close of the execution date (next trading day after the signal)"
+  },
+  "establishment": {
+    "note": "Each strategy establishes its own first target weights and pays the establishment cost V0 * sum(c_i * w_i) (= c * V0 for uniform cost) at the FIRST EXECUTION date. The net equity curve includes the V0 baseline at the first signal date, so establishment cost is reflected in cumulative return, CAGR and maximum drawdown.",
+    "equal_weight_establishment_cost": 1000.0
+  },
+  "metrics": {
+    "sharpe": "Historical Sharpe = sqrt(252) * mean(daily excess return) / std(daily excess return, ddof=1); daily excess = daily simple return - rf/252 (rf = 0 baseline).",
+    "max_drawdown": "min(V / cummax(V) - 1) over the full equity curve including the V0 baseline point."
+  },
+  "cost_and_tau": {
+    "note": "tau scales the cost penalty inside the optimizer objective only; realized costs = V * sum(c_i * |dw_i|) are never scaled by tau."
+  },
+  "files": {
+    "period_results": "reports/backtest_c2/period_results.csv",
+    "daily_values": "reports/backtest_c2/daily_values.csv",
+    "summary": "reports/backtest_c2/summary.csv",
+    "sensitivity_cost": "reports/backtest_c2/sensitivity_cost.csv",
+    "sensitivity_gamma": "reports/backtest_c2/sensitivity_gamma.csv"
+  }
+}

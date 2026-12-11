@@ -338,6 +338,3 @@ the openJiuwen / JiuwenSwarm agent platform:
 The reusable Skill in this repository was authored to be loaded and executed
 through the WorkSwarm Skills interface of that platform (verified during
 Stage C4).
-
-# ai-cost-aware-etf-rebalancing
-

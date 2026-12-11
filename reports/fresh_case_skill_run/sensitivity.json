@@ -1,0 +1,126 @@
+{
+  "cost_sweep": [
+    {
+      "cost_bps": 5.0,
+      "cost_aware_net_cagr": 0.145379,
+      "cost_aware_net_vol": 0.207104,
+      "cost_aware_net_sharpe": 0.759948,
+      "cost_aware_turnover": 5.147451,
+      "cost_aware_costs_pct": 0.008725,
+      "cost_free_net_cagr": 0.143849,
+      "cost_free_net_vol": 0.206974,
+      "cost_free_net_sharpe": 0.753826,
+      "cost_free_turnover": 5.282623,
+      "cost_free_costs_pct": 0.008879
+    },
+    {
+      "cost_bps": 10.0,
+      "cost_aware_net_cagr": 0.146218,
+      "cost_aware_net_vol": 0.20718,
+      "cost_aware_net_sharpe": 0.763285,
+      "cost_aware_turnover": 4.994824,
+      "cost_aware_costs_pct": 0.017022,
+      "cost_free_net_cagr": 0.142953,
+      "cost_free_net_vol": 0.206981,
+      "cost_free_net_sharpe": 0.750019,
+      "cost_free_turnover": 5.282623,
+      "cost_free_costs_pct": 0.017709
+    },
+    {
+      "cost_bps": 20.0,
+      "cost_aware_net_cagr": 0.147921,
+      "cost_aware_net_vol": 0.207144,
+      "cost_aware_net_sharpe": 0.770558,
+      "cost_aware_turnover": 4.546653,
+      "cost_aware_costs_pct": 0.031014,
+      "cost_free_net_cagr": 0.141163,
+      "cost_free_net_vol": 0.207,
+      "cost_free_net_sharpe": 0.742388,
+      "cost_free_turnover": 5.282623,
+      "cost_free_costs_pct": 0.035224
+    },
+    {
+      "cost_bps": 30.0,
+      "cost_aware_net_cagr": 0.150106,
+      "cost_aware_net_vol": 0.20762,
+      "cost_aware_net_sharpe": 0.778441,
+      "cost_aware_turnover": 4.125174,
+      "cost_aware_costs_pct": 0.042048,
+      "cost_free_net_cagr": 0.139374,
+      "cost_free_net_vol": 0.207027,
+      "cost_free_net_sharpe": 0.734734,
+      "cost_free_turnover": 5.282623,
+      "cost_free_costs_pct": 0.052548
+    },
+    {
+      "cost_bps": 50.0,
+      "cost_aware_net_cagr": 0.153584,
+      "cost_aware_net_vol": 0.209947,
+      "cost_aware_net_sharpe": 0.786533,
+      "cost_aware_turnover": 3.551187,
+      "cost_aware_costs_pct": 0.061477,
+      "cost_free_net_cagr": 0.1358,
+      "cost_free_net_vol": 0.2071,
+      "cost_free_net_sharpe": 0.71936,
+      "cost_free_turnover": 5.282623,
+      "cost_free_costs_pct": 0.086629
+    }
+  ],
+  "gamma_sweep": [
+    {
+      "gamma": 1.0,
+      "cost_aware_net_cagr": 0.185811,
+      "cost_aware_net_vol": 0.236857,
+      "cost_aware_net_sharpe": 0.839025,
+      "cost_aware_turnover": 3.330703,
+      "cost_free_net_cagr": 0.184768,
+      "cost_free_net_vol": 0.236146,
+      "cost_free_net_sharpe": 0.837105,
+      "cost_free_turnover": 3.907668
+    },
+    {
+      "gamma": 2.0,
+      "cost_aware_net_cagr": 0.169529,
+      "cost_aware_net_vol": 0.225292,
+      "cost_aware_net_sharpe": 0.808808,
+      "cost_aware_turnover": 4.192488,
+      "cost_free_net_cagr": 0.164569,
+      "cost_free_net_vol": 0.224388,
+      "cost_free_net_sharpe": 0.792195,
+      "cost_free_turnover": 4.483061
+    },
+    {
+      "gamma": 5.0,
+      "cost_aware_net_cagr": 0.122038,
+      "cost_aware_net_vol": 0.182609,
+      "cost_aware_net_sharpe": 0.722731,
+      "cost_aware_turnover": 4.593632,
+      "cost_free_net_cagr": 0.121131,
+      "cost_free_net_vol": 0.181968,
+      "cost_free_net_sharpe": 0.720167,
+      "cost_free_turnover": 4.946401
+    },
+    {
+      "gamma": 7.0,
+      "cost_aware_net_cagr": 0.104691,
+      "cost_aware_net_vol": 0.161136,
+      "cost_aware_net_sharpe": 0.699202,
+      "cost_aware_turnover": 4.774868,
+      "cost_free_net_cagr": 0.104316,
+      "cost_free_net_vol": 0.160679,
+      "cost_free_net_sharpe": 0.69861,
+      "cost_free_turnover": 5.166357
+    },
+    {
+      "gamma": 10.0,
+      "cost_aware_net_cagr": 0.088803,
+      "cost_aware_net_vol": 0.134047,
+      "cost_aware_net_sharpe": 0.702358,
+      "cost_aware_turnover": 4.991172,
+      "cost_free_net_cagr": 0.087523,
+      "cost_free_net_vol": 0.13427,
+      "cost_free_net_sharpe": 0.692651,
+      "cost_free_turnover": 5.643639
+    }
+  ]
+}

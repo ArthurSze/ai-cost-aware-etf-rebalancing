@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Data & runtime artifacts
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Build / packaging artifacts
+dist/
+reports/_qa_*.png
+reports/_qa_text.txt
+scripts/_qa_*.py
+scripts/_inspect_c1.py
+scripts/_verify_zip.py
+scripts/_scratch_designwin.py
+
+# Duplicated C2 docs (kept on disk for reference; excluded from git and ZIP)
+C2_doc/
+C2_doc.zip
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets — never commit
+*.env
+Github Token.txt
+*.log
